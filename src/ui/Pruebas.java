@@ -3,6 +3,7 @@ package ui;
 import estructuras.Cola;
 import estructuras.ListaEnlazada;
 import estructuras.Pila;
+import modelo.Libro;
 import servicio.Biblioteca;
 
 public class Pruebas {
@@ -20,6 +21,7 @@ public class Pruebas {
         probarCola();
         probarOperacionesBiblioteca();
         probarFlujoReservasFIFO();
+        probarArbolLibros();
 
         System.out.println("\n___________________________________________________");
         System.out.println("  RESUMEN: " + pasadas + " pruebas OK, " + fallidas + " fallidas.");
@@ -126,6 +128,26 @@ public class Pruebas {
         System.out.println();
     }
 
+    private static void probarArbolLibros() {
+        System.out.println("--- Árbol de Libros (BST) ---");
+        Biblioteca b = new Biblioteca();
+
+        b.registrarLibroEnArbol(new Libro("L3", "Rayuela", "Cortázar", 2));
+        b.registrarLibroEnArbol(new Libro("L1", "El Quijote", "Cervantes", 3));
+        b.registrarLibroEnArbol(new Libro("L2", "Cien años de soledad", "García Márquez", 1));
+
+        verificar("Buscar L1 encuentra El Quijote",
+                b.buscarLibroEnArbol("L1").getTitulo().equals("El Quijote"));
+        verificar("Buscar un ISBN inexistente da null", b.buscarLibroEnArbol("ZZZ") == null);
+
+        System.out.println("  Listado ordenado por ISBN:");
+        b.listarLibrosOrdenadosPorIsbn(); // debe salir L1, L2, L3
+
+        b.eliminarLibroDelArbol("L2");
+        verificar("Tras eliminar L2 ya no se encuentra", b.buscarLibroEnArbol("L2") == null);
+        System.out.println();
+    }
+
 
     private static void verificar(String descripcion, boolean condicion) {
         if (condicion) {
@@ -136,4 +158,5 @@ public class Pruebas {
             System.out.println("  [FALLO] " + descripcion);
         }
     }
+
 }
