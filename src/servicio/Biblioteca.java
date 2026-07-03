@@ -1,11 +1,11 @@
 package servicio;
 
 import estructuras.ArbolLibros;
+import estructuras.ArbolUsuarios;
 import modelo.Libro;
 import estructuras.Cola;
 import estructuras.ListaEnlazada;
 import estructuras.Pila;
-import modelo.Libro;
 import modelo.Prestamo;
 import modelo.Usuario;
 
@@ -20,7 +20,7 @@ public class Biblioteca {
     private final ListaEnlazada<Prestamo> prestamosActivos;
     private final Pila<String> historial;
     private final ArbolLibros librosPorIsbn = new ArbolLibros();
-
+    private final ArbolUsuarios usuariosPorDocumento = new ArbolUsuarios();
 
     private final ListaEnlazada<ReservaLibro> reservas;
 
@@ -229,6 +229,22 @@ public class Biblioteca {
 
     public void eliminarLibroDelArbol(String isbn) {
         librosPorIsbn.eliminar(isbn);
+    }
+
+    public void registrarUsuarioEnArbol(Usuario usuario) {
+        usuariosPorDocumento.insertar(usuario);
+    }
+
+    public Usuario buscarUsuarioEnArbol(String documento) {
+        return usuariosPorDocumento.buscar(documento);
+    }
+
+    public void listarUsuariosOrdenadosPorDocumento() {
+        usuariosPorDocumento.recorridoInOrden();
+    }
+
+    public void eliminarUsuarioDelArbol(String documento) {
+        usuariosPorDocumento.eliminar(documento);
     }
 
 }

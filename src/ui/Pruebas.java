@@ -22,6 +22,7 @@ public class Pruebas {
         probarOperacionesBiblioteca();
         probarFlujoReservasFIFO();
         probarArbolLibros();
+        probarArbolUsuarios();
 
         System.out.println("\n___________________________________________________");
         System.out.println("  RESUMEN: " + pasadas + " pruebas OK, " + fallidas + " fallidas.");
@@ -148,6 +149,25 @@ public class Pruebas {
         System.out.println();
     }
 
+    private static void probarArbolUsuarios() {
+        System.out.println("--- Árbol de Usuarios (BST) ---");
+        Biblioteca b = new Biblioteca();
+
+        b.registrarUsuarioEnArbol(new modelo.Usuario("D3", "Marta", "marta@mail.com"));
+        b.registrarUsuarioEnArbol(new modelo.Usuario("D1", "Carlos", "carlos@mail.com"));
+        b.registrarUsuarioEnArbol(new modelo.Usuario("D2", "Ana", "ana@mail.com"));
+
+        verificar("Buscar D1 encuentra Carlos",
+                b.buscarUsuarioEnArbol("D1").getNombre().equals("Carlos"));
+        verificar("Buscar un documento inexistente da null", b.buscarUsuarioEnArbol("ZZZ") == null);
+
+        System.out.println("  Listado ordenado por documento:");
+        b.listarUsuariosOrdenadosPorDocumento();
+
+        b.eliminarUsuarioDelArbol("D2");
+        verificar("Tras eliminar D2 ya no se encuentra", b.buscarUsuarioEnArbol("D2") == null);
+        System.out.println();
+    }
 
     private static void verificar(String descripcion, boolean condicion) {
         if (condicion) {
