@@ -2,7 +2,10 @@ package servicio;
 
 import estructuras.ArbolLibros;
 import estructuras.ArbolUsuarios;
+<<<<<<< HEAD
 import estructuras.GrafoUsuarios;
+=======
+>>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
 import modelo.Libro;
 import estructuras.Cola;
 import estructuras.ListaEnlazada;
@@ -22,7 +25,10 @@ public class Biblioteca {
     private final Pila<String> historial;
     private final ArbolLibros librosPorIsbn = new ArbolLibros();
     private final ArbolUsuarios usuariosPorDocumento = new ArbolUsuarios();
+<<<<<<< HEAD
     private final GrafoUsuarios grafoUsuarios = new GrafoUsuarios();
+=======
+>>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
 
     private final ListaEnlazada<ReservaLibro> reservas;
 
@@ -249,6 +255,7 @@ public class Biblioteca {
         usuariosPorDocumento.eliminar(documento);
     }
 
+<<<<<<< HEAD
     // ==================== GRAFO DE USUARIOS ====================
 
     public String agregarUsuarioAlGrafo(String documento) {
@@ -383,4 +390,6 @@ public class Biblioteca {
         return grafoUsuarios;
     }
 
+=======
+>>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
 }

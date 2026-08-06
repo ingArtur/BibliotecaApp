@@ -1,7 +1,10 @@
 package ui;
 
 import estructuras.Cola;
+<<<<<<< HEAD
 import estructuras.GrafoUsuarios;
+=======
+>>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
 import estructuras.ListaEnlazada;
 import estructuras.Pila;
 import modelo.Libro;
@@ -24,7 +27,10 @@ public class Pruebas {
         probarFlujoReservasFIFO();
         probarArbolLibros();
         probarArbolUsuarios();
+<<<<<<< HEAD
         probarGrafoUsuarios();
+=======
+>>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
 
         System.out.println("\n___________________________________________________");
         System.out.println("  RESUMEN: " + pasadas + " pruebas OK, " + fallidas + " fallidas.");
@@ -171,6 +177,7 @@ public class Pruebas {
         System.out.println();
     }
 
+<<<<<<< HEAD
     private static void probarGrafoUsuarios() {
         System.out.println("--- Grafo de Usuarios ---");
         GrafoUsuarios grafo = new GrafoUsuarios();
@@ -227,6 +234,8 @@ public class Pruebas {
         System.out.println();
     }
 
+=======
+>>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
     private static void verificar(String descripcion, boolean condicion) {
         if (condicion) {
             pasadas++;
