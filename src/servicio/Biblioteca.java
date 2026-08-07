@@ -2,10 +2,8 @@ package servicio;
 
 import estructuras.ArbolLibros;
 import estructuras.ArbolUsuarios;
-<<<<<<< HEAD
 import estructuras.GrafoUsuarios;
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
+import estructuras.GrafoLibros;
 import modelo.Libro;
 import estructuras.Cola;
 import estructuras.ListaEnlazada;
@@ -25,10 +23,8 @@ public class Biblioteca {
     private final Pila<String> historial;
     private final ArbolLibros librosPorIsbn = new ArbolLibros();
     private final ArbolUsuarios usuariosPorDocumento = new ArbolUsuarios();
-<<<<<<< HEAD
     private final GrafoUsuarios grafoUsuarios = new GrafoUsuarios();
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
+    private final GrafoLibros grafoLibros = new GrafoLibros();
 
     private final ListaEnlazada<ReservaLibro> reservas;
 
@@ -255,7 +251,6 @@ public class Biblioteca {
         usuariosPorDocumento.eliminar(documento);
     }
 
-<<<<<<< HEAD
     // ==================== GRAFO DE USUARIOS ====================
 
     public String agregarUsuarioAlGrafo(String documento) {
@@ -390,6 +385,85 @@ public class Biblioteca {
         return grafoUsuarios;
     }
 
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
+    // ==================== GRAFO DE LIBROS ====================
+
+    public String agregarLibroAlGrafo(String isbn) {
+        Libro libro = buscarLibroPorIsbn(isbn);
+        if (libro == null) {
+            return "Error: no existe un libro con el ISBN " + isbn + ".";
+        }
+        if (grafoLibros.existeLibro(isbn)) {
+            return "Error: el libro " + isbn + " ya está en el grafo.";
+        }
+        grafoLibros.agregarLibro(libro);
+        historial.apilar("Se agregó al grafo el libro " + libro.getTitulo() + " (" + isbn + ").");
+        return "Libro " + libro.getTitulo() + " agregado al grafo correctamente.";
+    }
+
+    public String eliminarLibroDelGrafo(String isbn) {
+        if (!grafoLibros.existeLibro(isbn)) {
+            return "Error: el libro " + isbn + " no está en el grafo.";
+        }
+        Libro libro = grafoLibros.buscarLibro(isbn);
+        grafoLibros.eliminarLibro(isbn);
+        historial.apilar("Se eliminó del grafo el libro " + libro.getTitulo() + " (" + isbn + ").");
+        return "Libro " + isbn + " eliminado del grafo (incluidas sus relaciones).";
+    }
+
+    public String agregarRelacionEntreLibros(String isbnA, String isbnB, int peso) {
+        if (!grafoLibros.existeLibro(isbnA)) {
+            return "Error: el libro " + isbnA + " no está en el grafo.";
+        }
+        if (!grafoLibros.existeLibro(isbnB)) {
+            return "Error: el libro " + isbnB + " no está en el grafo.";
+        }
+        if (peso <= 0) {
+            return "Error: el peso debe ser un entero positivo.";
+        }
+        if (isbnA.equalsIgnoreCase(isbnB)) {
+            return "Error: un libro no puede relacionarse consigo mismo.";
+        }
+        grafoLibros.agregarRelacion(isbnA, isbnB, peso);
+        historial.apilar("Relación creada en el grafo: " + isbnA + " ↔ " + isbnB + " (peso " + peso + ").");
+        return "Relación registrada entre " + isbnA + " y " + isbnB + " con peso " + peso + ".";
+    }
+
+    public String eliminarRelacionEntreLibros(String isbnA, String isbnB) {
+        if (!grafoLibros.tieneRelacion(isbnA, isbnB)) {
+            return "Error: no existe relación entre " + isbnA + " y " + isbnB + ".";
+        }
+        grafoLibros.eliminarRelacion(isbnA, isbnB);
+        historial.apilar("Relación eliminada del grafo: " + isbnA + " ↔ " + isbnB + ".");
+        return "Relación eliminada entre " + isbnA + " y " + isbnB + ".";
+    }
+
+    public Libro buscarLibroEnGrafo(String isbn) {
+        return grafoLibros.buscarLibro(isbn);
+    }
+
+    public ListaEnlazada<String> obtenerVecinosLibro(String isbn) {
+        return grafoLibros.obtenerVecinos(isbn);
+    }
+
+    public ListaEnlazada<String> recorridoBFSLibros(String isbnInicio) {
+        return grafoLibros.recorridoBFS(isbnInicio);
+    }
+
+    public ListaEnlazada<String> recorridoDFSLibros(String isbnInicio) {
+        return grafoLibros.recorridoDFS(isbnInicio);
+    }
+
+    public ListaEnlazada<String> caminoMinimoEntreLibros(String origen, String destino) {
+        return grafoLibros.caminoMinimo(origen, destino);
+    }
+
+    public void mostrarGrafoLibros() {
+        System.out.println("  Libros en el grafo: " + grafoLibros.cantidadLibros()
+                + " | Relaciones: " + grafoLibros.cantidadRelaciones());
+        grafoLibros.mostrarGrafo();
+    }
+
+    public GrafoLibros getGrafoLibros() {
+        return grafoLibros;
+    }
 }

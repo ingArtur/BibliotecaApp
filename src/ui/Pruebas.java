@@ -1,10 +1,8 @@
 package ui;
 
 import estructuras.Cola;
-<<<<<<< HEAD
+import estructuras.GrafoLibros;
 import estructuras.GrafoUsuarios;
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
 import estructuras.ListaEnlazada;
 import estructuras.Pila;
 import modelo.Libro;
@@ -27,10 +25,8 @@ public class Pruebas {
         probarFlujoReservasFIFO();
         probarArbolLibros();
         probarArbolUsuarios();
-<<<<<<< HEAD
         probarGrafoUsuarios();
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
+        probarGrafoLibros();
 
         System.out.println("\n___________________________________________________");
         System.out.println("  RESUMEN: " + pasadas + " pruebas OK, " + fallidas + " fallidas.");
@@ -177,7 +173,6 @@ public class Pruebas {
         System.out.println();
     }
 
-<<<<<<< HEAD
     private static void probarGrafoUsuarios() {
         System.out.println("--- Grafo de Usuarios ---");
         GrafoUsuarios grafo = new GrafoUsuarios();
@@ -234,8 +229,50 @@ public class Pruebas {
         System.out.println();
     }
 
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
+    private static void probarGrafoLibros() {
+        System.out.println("--- Grafo de Libros ---");
+        Biblioteca b = new Biblioteca();
+
+        b.registrarLibro("L1", "El Quijote", "Cervantes", 2);
+        b.registrarLibro("L2", "Cien años de soledad", "García Márquez", 2);
+        b.registrarLibro("L3", "Rayuela", "Cortázar", 1);
+
+        verificar("Agregar libro al grafo funciona",
+                b.agregarLibroAlGrafo("L1").startsWith("Libro"));
+        verificar("Buscar L1 en el grafo devuelve un libro",
+                b.buscarLibroEnGrafo("L1") != null);
+        verificar("El grafo de libros tiene 1 vértice", b.getGrafoLibros().cantidadLibros() == 1);
+
+        b.agregarLibroAlGrafo("L2");
+        b.agregarRelacionEntreLibros("L1", "L2", 7);
+        verificar("Relación entre L1 y L2 creada", b.getGrafoLibros().tieneRelacion("L1", "L2"));
+        verificar("Peso de relación L1-L2 es 7",
+                b.getGrafoLibros().obtenerPesoRelacion("L1", "L2") == 7);
+
+        var vecinos = b.obtenerVecinosLibro("L1");
+        verificar("L1 tiene 1 vecino", vecinos.tamanio() == 1);
+
+        b.agregarLibroAlGrafo("L3");
+        b.agregarRelacionEntreLibros("L2", "L3", 4);
+        var bfs = b.recorridoBFSLibros("L1");
+        verificar("BFS desde L1 visita los 3 libros", bfs.tamanio() == 3);
+
+        var dfs = b.recorridoDFSLibros("L1");
+        verificar("DFS desde L1 visita los 3 libros", dfs.tamanio() == 3);
+
+        var camino = b.caminoMinimoEntreLibros("L1", "L3");
+        verificar("Camino mínimo L1→L3 tiene 3 nodos", camino.tamanio() == 3);
+
+        b.eliminarRelacionEntreLibros("L1", "L2");
+        verificar("Eliminar relación entre L1 y L2 funciona",
+                !b.getGrafoLibros().tieneRelacion("L1", "L2"));
+
+        b.eliminarLibroDelGrafo("L3");
+        verificar("Eliminar L3 del grafo funciona",
+                !b.getGrafoLibros().existeLibro("L3"));
+        System.out.println();
+    }
+
     private static void verificar(String descripcion, boolean condicion) {
         if (condicion) {
             pasadas++;

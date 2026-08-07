@@ -136,25 +136,18 @@ public class MenuConsola {
         System.out.println("  1. Registrar usuario");
         System.out.println("  2. Listar usuarios");
         System.out.println("  3. Buscar por documento");
-<<<<<<< HEAD
         System.out.println("  4. Grafo de usuarios");
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
         int op = leerEntero("Opción: ");
         System.out.println();
         switch (op) {
             case 1 -> registrarUsuario();
             case 2 -> listarUsuarios();
             case 3 -> buscarUsuario();
-<<<<<<< HEAD
             case 4 -> menuGrafoUsuarios();
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
             default -> System.out.println("⚠  Opción no válida.");
         }
     }
 
-<<<<<<< HEAD
     private void menuGrafoUsuarios() {
         System.out.println("──── GRAFO DE USUARIOS ────");
         System.out.println("  1. Agregar usuario al grafo");
@@ -265,8 +258,6 @@ public class MenuConsola {
         System.out.println("\n" + iconoResultado(biblioteca.eliminarUsuarioDelGrafo(doc)));
     }
 
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
     private void registrarUsuario() {
         System.out.println("» Registrar nuevo usuario");
         String doc = leerTexto("  Documento: ");
@@ -379,7 +370,6 @@ public class MenuConsola {
         biblioteca.registrarLibro("978-0596", "Clean Code", "Robert C. Martin", 3);
         biblioteca.registrarUsuario("1001", "Ana Pérez", "ana@correo.com");
         biblioteca.registrarUsuario("1002", "Luis Gómez", "luis@correo.com");
-<<<<<<< HEAD
         biblioteca.registrarUsuario("1003", "Marta Ruiz", "marta@correo.com");
 
         biblioteca.agregarUsuarioAlGrafo("1001");
@@ -387,7 +377,5 @@ public class MenuConsola {
         biblioteca.agregarUsuarioAlGrafo("1003");
         biblioteca.agregarRelacionEntreUsuarios("1001", "1002", 5);
         biblioteca.agregarRelacionEntreUsuarios("1002", "1003", 3);
-=======
->>>>>>> ede2d02a6d2d840c7be6530b1bf5227e52bfdb18
     }
 }
